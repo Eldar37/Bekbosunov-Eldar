@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Monster</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/core.css">
+    <link rel="stylesheet" href="../css/monster.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Небольшые стили для slider, чтобы всё выглядело работоспособно сразу.
+         Если хочешь — перенесу в monster.css -->
+    <style>
+        .tab-slider {
+            max-width: 1000px;
+            margin: 40px auto;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 12px;
+        }
+        .tab-slider .frame {
+            flex: 1 1 700px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 12px;
+            background: rgba(255,255,255,0.04);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+        }
+        .tab-slider .frame .slide {
+            display: none;
+            text-align: center;
+        }
+        .tab-slider .frame .slide.active {
+            display: block;
+        }
+        .tab-slider .frame .slide img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            display: block;
+            margin: 0 auto 12px;
+        }
+        .tab-slider .frame .desc {
+            font-size: 16px;
+            line-height: 1.4;
+            color: #eaeaea;
+        }
+
+        .tab-slider .tabs {
+            width: 180px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .tab-slider .tab {
+            cursor: pointer;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            padding: 6px;
+            border-radius: 6px;
+            transition: transform .12s ease, box-shadow .12s;
+            background: rgba(255,255,255,0.02);
+        }
+        .tab-slider .tab img.thumb {
+            width: 64px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 2px solid transparent;
+        }
+        .tab-slider .tab .title {
+            font-size: 14px;
+            color: #ddd;
+        }
+        .tab-slider .tab.active {
+            box-shadow: 0 6px 14px rgba(0,0,0,0.45);
+            transform: translateY(-2px);
+        }
+        .tab-slider .tab.active img.thumb {
+            border-color: #66d1ff;
+        }
+
+        /* Responsive */
+        @media (max-width: 800px) {
+            .tab-slider {
+                flex-direction: column;
+            }
+            .tab-slider .tabs {
+                order: 2;
+                width: 100%;
+                flex-direction: row;
+                overflow-x: auto;
+                gap: 12px;
+            }
+            .tab-slider .tab img.thumb { width: 80px; height: 60px; }
+        }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <div class="header">
+        <div class="container">
+            <div class="inner_header">
+                <a href="../index.html">
+                    <div class="logotype">
+                        <h2>Java<span>Script</span></h2>
+                    </div>
+                </a>
+                <ul class="menu">
+                    <li class="menu_link">
+                        <a href="../pages/home_works.html">Home Works</a>
+                    </li>
+                    <li class="menu_link">
+                        <a href="../pages/lessons.html">Lessons</a>
+                    </li>
+                    <li class="menu_link">
+                        <a href="" target="_blank">Send hw</a>
+                    </li>
+                </ul>
+                <button class="btn" id="btn-get">Click me!</button>
+            </div>
+        </div>
+    </div>
+</div>
+<canvas id="canvas"></canvas>
+
+<div class="modal">
+    <div class="modal_dialog">
+        <div class="modal_content">
+            <form action="#">
+                <div class="modal_close">&times;</div>
+                <div class="modal_title">Мы свяжемся с вами как можно быстрее!</div>
+                <input required placeholder="Ваше имя" name="name" type="text" class="modal_input">
+                <input required placeholder="Ваш номер телефона" name="phone" type="phone" class="modal_input">
+                <button class="btn btn_dark btn_min">Перезвонить мне</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ======= TAB SLIDER (картика + описание) ======= -->
+<section class="tab-slider" id="tab-slider">
+    <div class="frame" id="slider-frame">
+        <!-- Слайды будут подставляться JS-ом -->
+        <div class="slide" data-index="0">
+            <img src="../img/monster1.jpg" alt="monster1">
+            <div class="desc"><strong>Монстр 1.</strong> Краткое описание монстра — характер, способности и интересный факт. Замените текст по вкусу.</div>
+        </div>
+        <div class="slide" data-index="1">
+            <img src="../img/monster2.jpg" alt="monster2">
+            <div class="desc"><strong>Монстр 2.</strong> Второй монстр: краткое описание и пара слов о происхождении или поведении.</div>
+        </div>
+        <div class="slide" data-index="2">
+            <img src="../img/monster3.jpg" alt="monster3">
+            <div class="desc"><strong>Монстр 3.</strong> Третий монстр: чего стоит опасаться и что в нём прекрасного.</div>
+        </div>
+    </div>
+
+    <div class="tabs" id="slider-tabs">
+        <!-- вкладки/табы -->
+        <div class="tab" data-index="0" title="Монстр 1">
+            <img class="thumb" src="../img/monster1.jpg" alt="t1">
+            <div class="title">Монстр 1</div>
+        </div>
+        <div class="tab" data-index="1" title="Монстр 2">
+            <img class="thumb" src="../img/monster2.jpg" alt="t2">
+            <div class="title">Монстр 2</div>
+        </div>
+        <div class="tab" data-index="2" title="Монстр 3">
+            <img class="thumb" src="../img/monster3.jpg" alt="t3">
+            <div class="title">Монстр 3</div>
+        </div>
+    </div>
+</section>
+<!-- ============================================== -->
+
+</body>
+<script src="../js/monster.js"></script>
+<script src="../js/modal.js"></script>
+</html>
