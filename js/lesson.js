@@ -1,85 +1,108 @@
-//проверка номера
-const phoneInput = document.querySelector('#phone_input');
-const phoneButton = document.querySelector('#phone_button');
-const phoneSpan = document.querySelector('#phone_result');
+// Проверка номера Кыргызстана
+const kgPhoneInput = document.querySelector('#kg_phone_input');
+const kgPhoneButton = document.querySelector('#kg_phone_button');
+const kgPhoneResult = document.querySelector('#kg_phone_result');
 
+// Формат: +996 550 64-47-72
+const kgReqExp = /^\+996 [2579]\d{2} \d{2}-\d{2}-\d{2}$/;
 
-//+996550644772
-const reqExp = /^\+996 [2579]\d{2} \d{2}-\d{2}-\d{2}$/
-
-phoneButton.addEventListener('click', ()=>{
-    if (reqExp.test(phoneInput.value)){
-        phoneSpan.innerHTML = 'Этот номер существует';
-        phoneSpan.style.color = 'green';
-    }else {
-        phoneSpan.innerHTML = 'Этот номер не существует';
-        phoneSpan.style.color = 'red';
+kgPhoneButton.addEventListener('click', () => {
+    if (kgReqExp.test(kgPhoneInput.value.trim())) {
+        kgPhoneResult.innerHTML = '✅ Этот номер существует (Кыргызстан)';
+        kgPhoneResult.style.color = 'green';
+    } else {
+        kgPhoneResult.innerHTML = '❌ Неверный формат номера';
+        kgPhoneResult.style.color = 'red';
     }
-})
+});
+
+// Проверка номера России
+const ruPhoneInput = document.querySelector('#ru_phone_input');
+const ruPhoneButton = document.querySelector('#ru_phone_button');
+const ruPhoneResult = document.querySelector('#ru_phone_result');
+
+// Формат: +7 922 123-45-67
+const ruReqExp = /^\+7 [489]\d{2} \d{3}-\d{2}-\d{2}$/;
+
+ruPhoneButton.addEventListener('click', () => {
+    if (ruReqExp.test(ruPhoneInput.value.trim())) {
+        ruPhoneResult.innerHTML = '✅ Этот номер существует (Россия)';
+        ruPhoneResult.style.color = 'green';
+    } else {
+        ruPhoneResult.innerHTML = '❌ Неверный формат номера';
+        ruPhoneResult.style.color = 'red';
+    }
+});
+
+// Проверка ИИН (12 цифр)
+const iinInput = document.querySelector('#iin_input');
+const iinButton = document.querySelector('#iin_button');
+const iinResult = document.querySelector('#iin_result');
+
+const iinReqExp = /^\d{12}$/;
+
+iinButton.addEventListener('click', () => {
+    if (iinReqExp.test(iinInput.value.trim())) {
+        iinResult.innerHTML = '✅ ИИН корректный';
+        iinResult.style.color = 'green';
+    } else {
+        iinResult.innerHTML = '❌ ИИН должен состоять из 12 цифр';
+        iinResult.style.color = 'red';
+    }
+});
 
 
-//TAB SLIDER
+// ================= TAB SLIDER =================
 const tabsContentCards = document.querySelectorAll('.tab_content_block');
 const tabsItems = document.querySelectorAll('.tab_content_item');
-const tabsItemsParents =  document.querySelector('.tab_content_items');
+const tabsItemsParents = document.querySelector('.tab_content_items');
 
+const hideTabsContentCards = () => {
+    tabsContentCards.forEach(tab => tab.style.display = 'none');
+    tabsItems.forEach(tab => tab.classList.remove('tab_content_item_active'));
+};
 
-const hightTabsContentCards = () =>{
-    tabsContentCards.forEach((tabsContentCard)=>{
-        tabsContentCard.style.display = 'none'
-    })
-    tabsItems.forEach((tabItem)=>{
-        tabItem.classList.remove('tab_content_item_active')
-    })
-}
+const showTabsContentCards = (index = 0) => {
+    tabsContentCards[index].style.display = 'block';
+    tabsItems[index].classList.add('tab_content_item_active');
+};
 
-const showTabsContentCards = (indexElement = 0)=>{
-    tabsContentCards[indexElement].style.display = 'block';
-    tabsItems[indexElement].classList.add('tab_content_item_active')
-}
-
-hightTabsContentCards();
+hideTabsContentCards();
 showTabsContentCards();
 
-
 tabsItemsParents.onclick = (event) => {
-    if (event.target.classList.contains('tab_content_item')){
-        tabsItems.forEach((tabItem, tabItemIndex)=>{
-            if(event.target === tabItem){
-                hightTabsContentCards()
-                showTabsContentCards(tabItemIndex)
+    if (event.target.classList.contains('tab_content_item')) {
+        tabsItems.forEach((tab, index) => {
+            if (event.target === tab) {
+                hideTabsContentCards();
+                showTabsContentCards(index);
             }
-        })
+        });
     }
-}
+};
 
-let curretIndex = 0; // Первая вкладка
-let intervalId; //Переменная для хранения интервала
+let currentIndex = 0;
+let intervalId;
 
-//Ф-ция для автоматического переключения
-
-const startAuthoSlider = ()=>{
-    intervalId = setInterval(()=>{
-        hightTabsContentCards();
-        showTabsContentCards(curretIndex);
-        curretIndex = (curretIndex +1) % tabsItems.length;
-    }, 2000); // 2сек
-}
-//Запуск автослайдера
-startAuthoSlider();
-
-//Остановка слайдера при клике на вкладку
+const startAutoSlider = () => {
+    intervalId = setInterval(() => {
+        hideTabsContentCards();
+        showTabsContentCards(currentIndex);
+        currentIndex = (currentIndex + 1) % tabsItems.length;
+    }, 2000);
+};
+startAutoSlider();
 
 tabsItemsParents.onclick = (event) => {
     clearInterval(intervalId);
-    if (event.target.classList.contains('tab_content_item')){
-        tabsItems.forEach((tabItem, tabItemIndex) =>{
-            if(event.target === tabItem){
-                hightTabsContentCards();
-                showTabsContentCards(tabItemIndex);
-                curretIndex = tabItemIndex;
-                startAuthoSlider();
+    if (event.target.classList.contains('tab_content_item')) {
+        tabsItems.forEach((tab, index) => {
+            if (event.target === tab) {
+                hideTabsContentCards();
+                showTabsContentCards(index);
+                currentIndex = index;
+                startAutoSlider();
             }
-        })
+        });
     }
-}
+};
